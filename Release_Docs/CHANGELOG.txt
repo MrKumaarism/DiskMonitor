@@ -1,7 +1,7 @@
 DiskMonitor - Changes
 =====================
 
-1.0.8 (2026-12-27)
+1.0.8 (release candidate, 2026-12-27; final acceptance pending)
   Power timer
   - An action always follows a full 30-second warning that you can see. If the PC
     was locked, asleep or taken over by a full-screen game at that moment,

@@ -1,0 +1,3 @@
+c4c1b034c4759cc14afe55d80a94e2604c4f96193e2c06d5107f7922b6715ca4 *Portable/DiskMonitor.exe
+6e226095e31292cb557a386e889a111b70bbb411465075be658c77dfad49236a *Portable/DiskMonitor-Portable-v1.0.8.zip
+e0fdef52e5c7be18d652e2661117220c79343b40be9309de962937b10e90d6d2 *Installer/DiskMonitor-Setup-v1.0.8.exe

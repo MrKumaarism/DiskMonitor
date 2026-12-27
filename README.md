@@ -4,7 +4,9 @@ A small Windows bar that shows how full your drives are. Free.
 
 ![Platform](https://img.shields.io/badge/Platform-Windows-blue)
 ![Framework](https://img.shields.io/badge/.NET_Framework-4.8-purple)
-![Release](https://img.shields.io/badge/Version-1.0.8-green)
+![Release](https://img.shields.io/badge/Version-1.0.8_release_candidate-orange)
+
+> **Release candidate.** 1.0.8 is still waiting for final acceptance: start after a real Windows sign-in, and real Shutdown, Sleep and Hibernate. Save your work before you use the power timer. All changes are in the [changelog](Release_Docs/CHANGELOG.txt).
 
 ## Features
 
@@ -31,7 +33,15 @@ The program is about 170 KB and has no third-party libraries.
 | Portable: [DiskMonitor.exe](https://github.com/MrKumaarism/DiskMonitor/raw/main/Portable/DiskMonitor.exe) or [ZIP](https://github.com/MrKumaarism/DiskMonitor/raw/main/Portable/DiskMonitor-Portable-v1.0.8.zip) | about 170 KB | Runs from any folder without installation. |
 | Installer: [DiskMonitor-Setup-v1.0.8.exe](https://github.com/MrKumaarism/DiskMonitor/raw/main/Installer/DiskMonitor-Setup-v1.0.8.exe) | about 2.1 MB | Installs for your user account, without administrator rights. Adds a Start menu entry and an uninstaller. |
 
-The files are not digitally signed yet, so Windows may show a SmartScreen warning.
+You need Windows 10 or 11 with .NET Framework 4.8, which current versions already include. DiskMonitor has only been tested on Windows 11 so far.
+
+The files are not digitally signed yet, so Windows may show a SmartScreen warning. To check a download, compare the result of this command with [SHA256SUMS.txt](SHA256SUMS.txt):
+
+```powershell
+Get-FileHash .\DiskMonitor-Setup-v1.0.8.exe
+```
+
+More: [installation, update and removal](Release_Docs/INSTALL.txt) · [privacy](Release_Docs/PRIVACY.txt) · [support](Release_Docs/SUPPORT.txt)
 
 ## Building from source
 

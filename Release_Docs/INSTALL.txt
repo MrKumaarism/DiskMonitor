@@ -22,7 +22,9 @@ Portable and installed version on one PC
   "Start with Windows" in the portable version makes that one start.
 
 The files are not digitally signed yet, so Windows may show a SmartScreen
-warning.
+warning. To check a download, run this in PowerShell and compare the result with
+SHA256SUMS.txt on the download page:
+  Get-FileHash .\DiskMonitor-Setup-v1.0.8.exe
 
 Update
   Run the new installer over the old version. Your settings and your startup
