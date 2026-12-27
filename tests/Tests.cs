@@ -45,6 +45,10 @@ internal static class Runner
     private static int Main(string[] args)
     {
         Application.SetUnhandledExceptionMode(UnhandledExceptionMode.CatchException);
+        // Application.DoEvents takes away the context that brings background results back to the window's thread;
+        // Application.Run, which the program uses, keeps it. Without this, drives could be replaced while a test reads them.
+        WindowsFormsSynchronizationContext.AutoInstall = false;
+        SynchronizationContext.SetSynchronizationContext(new WindowsFormsSynchronizationContext());
         Application.ThreadException += (_, e) => Check("no exception, but: " + e.Exception, false);
         if (args.Length > 1 && args[0] == "/ui")
         {
@@ -435,6 +439,17 @@ internal static class Runner
     private static bool Key(Form f, Keys k) { var m = new Message(); return (bool)f.GetType().GetMethod("ProcessCmdKey", Any)!.Invoke(f, new object[] { m, k })!; }
 
     [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
+    private static bool ResultsReturn()
+    {
+        int own = Thread.CurrentThread.ManagedThreadId, right = 0, wrong = 0;
+        async void Read() { await System.Threading.Tasks.Task.Run(() => Thread.Sleep(1)); if (Thread.CurrentThread.ManagedThreadId == own) right++; else Interlocked.Increment(ref wrong); }
+        using var f = new Form();
+        _ = f.Handle;
+        for (int i = 0; i < 20; i++) { Application.DoEvents(); Read(); }
+        Pump(200);
+        return right == 20 && wrong == 0;
+    }
+
     private static void WindowTests(string mode)
     {
         if (float.TryParse(mode, out float percent)) Ui.Scale = percent / 150f; // here: Ui reads the scale at its first use
@@ -443,6 +458,7 @@ internal static class Runner
         var real = new WindowsPowerActions();
         Console.WriteLine($"      this PC: Sleep = {real.Unavailable(PowerAction.Sleep) ?? "available"}, Hibernate = {real.Unavailable(PowerAction.Hibernate) ?? "available"}");
 
+        Check("background results come back to the window's thread, as in the program", ResultsReturn());
         Pictures();
 
         bool drawn = true;
