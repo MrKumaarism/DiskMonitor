@@ -1,0 +1,39 @@
+DiskMonitor - Installation
+==========================
+
+You need Windows 10 or 11 with .NET Framework 4.8, which current versions of
+Windows already include.
+
+Installer
+  Run DiskMonitor-Setup-v1.0.8.exe. It installs for your user account and does
+  not need administrator rights.
+
+Portable
+  Put DiskMonitor.exe in any folder and run it. For automatic start, right-click
+  the DiskMonitor icon beside the clock and choose "Start with Windows". If you
+  move or rename the file later, start it once and the startup entry follows.
+  Extract the file from the ZIP first: a copy that runs from a temporary folder
+  cannot be started with Windows.
+
+Portable and installed version on one PC
+  Both use the same settings and the same startup entry, so only one of them
+  starts with Windows, and only one runs at a time. Installing makes the
+  installed version start with Windows if you leave that option on. Choosing
+  "Start with Windows" in the portable version makes that one start.
+
+The files are not digitally signed yet, so Windows may show a SmartScreen
+warning.
+
+Update
+  Run the new installer over the old version. Your settings and your startup
+  choice stay as they are. If DiskMonitor is running, setup closes it after you
+  press Install. It asks first if a power timer could be cancelled.
+
+Removal
+  Installer version: Settings > Apps > DiskMonitor > Uninstall. This also
+  removes the settings and the startup entry, unless a portable copy uses them
+  to start with Windows.
+  Portable version: switch off "Start with Windows", exit DiskMonitor and delete
+  the file. If you delete it without switching that off, Windows finds nothing to
+  start and does nothing. The settings stay in the registry under
+  HKEY_CURRENT_USER\Software\DgLogiQ\DiskMonitor.

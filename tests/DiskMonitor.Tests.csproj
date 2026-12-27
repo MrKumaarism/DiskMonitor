@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Run this project; an optional argument is a folder for pictures. No test framework is needed. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <!-- The preview variant never touches Windows startup and never performs a power action. -->
+    <DefineConstants>$(DefineConstants);PREVIEW</DefineConstants>
+    <Version>$([System.Text.RegularExpressions.Regex]::Match($([System.IO.File]::ReadAllText('$(MSBuildThisFileDirectory)../DiskMonitor.csproj')), '&lt;Version&gt;([0-9.]+)').Groups[1].Value)</Version>
+    <ApplicationIcon>../DiskMonitor.ico</ApplicationIcon>
+    <StartupObject>DiskMonitor.Tests.Runner</StartupObject>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.CSharp" />
+    <Compile Include="../*.cs" />
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies.net48" Version="1.0.3" PrivateAssets="All" />
+  </ItemGroup>
+</Project>

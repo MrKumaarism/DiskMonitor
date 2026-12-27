@@ -9,6 +9,11 @@
     <Nullable>enable</Nullable>
 
     <AssemblyName>DiskMonitor</AssemblyName>
+    <!-- dotnet build -p:Preview=true: separate test app; power actions are only simulated -->
+    <AssemblyName Condition="'$(Preview)' == 'true'">DiskMonitorPreview</AssemblyName>
+    <DefineConstants Condition="'$(Preview)' == 'true'">$(DefineConstants);PREVIEW</DefineConstants>
+    <!-- the installer test: a preview with its own lock and settings, so that it can run beside an open preview -->
+    <DefineConstants Condition="'$(SetupTest)' == 'true'">$(DefineConstants);SETUPTEST</DefineConstants>
     <RootNamespace>DiskMonitor</RootNamespace>
     <ApplicationIcon>DiskMonitor.ico</ApplicationIcon>
 
@@ -21,10 +26,14 @@
 
     <Product>DiskMonitor</Product>
     <Company>DgLogiQ</Company>
-    <Version>1.0.7</Version>
-    <AssemblyVersion>1.0.7.0</AssemblyVersion>
-    <FileVersion>1.0.7.0</FileVersion>
+    <!-- The only place where the version is set; the app and the installer read it. -->
+    <Version>1.0.8</Version>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
   </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="tests/**;Internal/**" />
+  </ItemGroup>
 
   <ItemGroup>
     <Reference Include="Microsoft.CSharp" />

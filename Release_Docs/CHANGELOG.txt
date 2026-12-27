@@ -1,0 +1,66 @@
+DiskMonitor - Changes
+=====================
+
+1.0.8 (2026-12-27)
+  Power timer
+  - An action always follows a full 30-second warning that you can see. If the PC
+    was locked, asleep or taken over by a full-screen game at that moment,
+    nothing happens and a message says so.
+  - If Windows refuses an action, the reason is shown.
+  - Exit and Alt+F4 ask first when a timer is running.
+  Bar
+  - Clicks go through the bar to the window underneath. Rest the pointer on the
+    bar and a small tab appears. While it is there, a click on the tab or
+    anywhere on the bar opens the details.
+  - At start the bar appears once, at its place and fully drawn. It no longer
+    shows a white box first and no longer takes the keyboard.
+  - New icon beside the clock: click for the details, right-click for the menu.
+  - Optional: open the details with a double-click on the bar.
+  - The bar fades while the pointer is over it.
+  - The bar hides during full-screen videos, games and presentations. The power
+    timer keeps running.
+  - Optional shortcut Ctrl+Alt+D for the details.
+  - The bar remembers its place and always stays fully on the screen. "Reset
+    Position" puts it back at the top centre.
+  - The card shows the name of each drive and has buttons for the settings and
+    for closing. It can be used with the keyboard. Esc closes it.
+  - The bar keeps showing the drives while a power timer runs.
+  - The bar shows up to four drives and "+3" for three more. Drives that are at
+    least 90% full always have a place on it.
+  - With more than four drives the list in the card scrolls. The settings, the
+    power timer and the footer stay in view.
+  - Text and boxes keep their proportions at every display scale.
+  Look
+  - New design and new icon.
+  - Amber marks a drive that is at least 80% full, red at least 90%. A warning
+    ends one point lower, so a drive near a limit does not switch back and forth.
+  - Dark and light themes. They follow Windows, or you choose one in the menu.
+  - Colours follow Windows when high contrast is on.
+  Startup and setup
+  - One startup entry replaces the earlier three. A "Disabled" in Task Manager
+    is respected.
+  - The startup entry follows a portable file that was moved or renamed.
+  - Setup closes DiskMonitor only after you press Install, asks first when a
+    timer could be lost, and starts it again after an update.
+  - Uninstall removes the settings and all startup entries, but not those of a
+    portable copy that starts with Windows.
+  Other
+  - Drives are read in the background, less often while the bar is collapsed.
+
+1.0.7 (2026-10-31)
+  - Power timer: shutdown, sleep and hibernate.
+
+1.0.6 (2026-10-02)
+  - Additional startup methods and position checks at sign-in.
+
+1.0.5 (2026-09-22)
+  - Animation when the card opens and closes.
+
+1.0.4 (2026-09-22)
+  - Startup fixes.
+
+1.0.3 (2026-09-19)
+  - "Always on Top" setting.
+
+1.0.2 (2026-09-19)
+  - First version in this repository.

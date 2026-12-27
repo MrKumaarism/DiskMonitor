@@ -1,0 +1,25 @@
+DiskMonitor - Privacy
+=====================
+
+DiskMonitor collects nothing and makes no network requests. There is no account,
+no telemetry and no update check.
+
+What it reads
+  - The name, size and free space of your fixed drives.
+  - The position of the mouse pointer while the bar is collapsed and lets clicks
+    pass through. It is compared with the bar and is not stored.
+  - That the mouse moved, was clicked or its wheel was turned, only while the
+    pointer is near the bar or rests. This keeps the small button out of your way
+    and makes the optional double-click work. DiskMonitor does not see what you
+    click, cannot change or delay a click, and stores nothing about it. Typing in
+    other programs is never read.
+  - The size and type of the window in front, once a second or a little more
+    often, only to see whether a full-screen program is running. Its title and
+    content are not read. "Hide During Full Screen" switches this off.
+
+What it saves on your PC
+  - Your settings, in the registry under
+    HKEY_CURRENT_USER\Software\DgLogiQ\DiskMonitor.
+  - One startup entry, if you choose "Start with Windows".
+  - After a program error, the technical details in
+    %LOCALAPPDATA%\DgLogiQ\DiskMonitor\crash.log. The file stays on your PC.

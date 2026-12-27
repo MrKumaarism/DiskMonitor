@@ -1,0 +1,27 @@
+DiskMonitor - Support
+=====================
+
+Write to care@dglogiq.com. Please include the version (right-click the
+DiskMonitor icon beside the clock, "About DiskMonitor"), your Windows version
+and what happened. If the file %LOCALAPPDATA%\DgLogiQ\DiskMonitor\crash.log
+exists, it can help, too.
+
+The icon beside the clock is missing
+  Windows may put new icons behind the small arrow there. Drag the icon out to
+  keep it visible.
+
+The bar is gone
+  It hides while a full-screen program is in front of it. You can switch that
+  off with "Bar > Hide During Full Screen".
+  Otherwise start DiskMonitor again. The running copy then opens its details
+  card. "Bar > Reset Position" puts the bar back at the top centre.
+
+The power timer ended and nothing happened
+  DiskMonitor only acts after a 30-second warning that you could see. If the PC
+  is locked, asleep or showing a full-screen game at that moment, it does
+  nothing and leaves a message.
+
+Ctrl+Alt+D does nothing
+  The shortcut is off until you switch it on under "Bar". The menu shows "not
+  available" when another program uses it, or when it types a letter with your
+  keyboard layout. Use the icon beside the clock instead.
